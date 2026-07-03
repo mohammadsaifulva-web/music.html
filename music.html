@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>SaifBand - Official Website</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root {
+    --primary: #ff3d00;
+    --secondary: #ff6d00;
+    --accent: #ffd600;
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --card: #1a1a1a;
+    --border: rgba(255,61,0,0.15);
+    --muted: #666666;
+    --text: #f1f5f9;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+@keyframes pulse { 0%,100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,61,0,0.4); } 50% { transform: scale(1.02); box-shadow: 0 0 0 15px rgba(255,61,0,0); } }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+/* NAV */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 0 60px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    z-index: 1000;
+}
+.logo { font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: 4px; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.nav-links { display: flex; gap: 35px; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; transition: 0.3s; }
+.nav-links a:hover { color: var(--primary); }
+.nav-btns { display: flex; gap: 10px; align-items: center; }
+.btn-tickets { padding: 10px 24px; background: var(--primary); color: white; border: none; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: 0.3s; }
+.btn-tickets:hover { background: var(--secondary); transform: translateY(-2px); }
+
+/* MARQUEE */
+.marquee { background: var(--primary); padding: 10px 0; overflow: hidden; white-space: nowrap; margin-top: 70px; }
+.marquee-inner { display: inline-flex; gap: 60px; animation: marquee 15s linear infinite; }
+.marquee-item { font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 3px; color: white; display: flex; align-items: center; gap: 20px; }
+.marquee-item::after { content: '★'; color: var(--accent); }
+
+/* HERO */
+.hero {
+    min-height: calc(100vh - 100px);
+    background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('https://picsum.photos/1400/900?random=900');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 60px;
+    color: white;
+    animation: fadeInUp 1s ease;
+    position: relative;
+    overflow: hidden;
+}
+.hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at 30% 50%, rgba(255,61,0,0.15) 0%, transparent 60%); }
+.hero-content { max-width: 650px; position: relative; z-index: 1; }
+.hero-tag { font-size: 12px; letter-spacing: 5px; text-transform: uppercase; color: var(--primary); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+.hero-tag::before { content: ''; width: 40px; height: 2px; background: var(--primary); }
+.hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: 110px; line-height: 0.9; letter-spacing: 5px; margin-bottom: 25px; }
+.hero h1 span { color: var(--primary); }
+.hero p { font-size: 18px; opacity: 0.75; line-height: 1.8; margin-bottom: 40px; }
+.hero-btns { display: flex; gap: 15px; margin-bottom: 50px; flex-wrap: wrap; }
+.btn-play { padding: 16px 40px; background: var(--primary); color: white; border: none; font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 10px; animation: pulse 2s infinite; }
+.btn-play:hover { background: var(--secondary); }
+.btn-ghost { padding: 16px 40px; background: transparent; color: white; border: 1px solid rgba(255,255,255,0.3); font-size: 14px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: 0.3s; }
+.btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+.hero-stats { display: flex; gap: 50px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1); }
+.hero-stat h3 { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: var(--primary); letter-spacing: 2px; }
+.hero-stat p { font-size: 12px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 2px; margin-top: 3px; }
+
+/* MUSIC PLAYER */
+.player { background: var(--bg2); padding: 25px 60px; border-bottom: 1px solid var(--border); }
+.player-inner { display: flex; align-items: center; gap: 25px; max-width: 1200px; margin: 0 auto; }
+.player-vinyl { width: 55px; height: 55px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; transition: 0.3s; flex-shrink: 0; }
+.player-vinyl.spinning { animation: spin 3s linear infinite; }
+.player-vinyl:hover { transform: scale(1.1); }
+.player-info { flex: 1; }
+.player-info h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.player-info p { font-size: 12px; color: var(--muted); }
+.player-controls { display: flex; gap: 15px; align-items: center; }
+.ctrl-btn { background: none; border: none; color: var(--text); font-size: 20px; cursor: pointer; transition: 0.3s; padding: 5px; }
+.ctrl-btn:hover { color: var(--primary); }
+.ctrl-btn.play-main { width: 45px; height: 45px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: 0.3s; }
+.ctrl-btn.play-main:hover { background: var(--secondary); transform: scale(1.1); }
+.player-progress { flex: 2; }
+.progress-bar { height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; cursor: pointer; margin-bottom: 5px; position: relative; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 2px; width: 35%; transition: 0.1s; }
+.progress-times { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+.volume-ctrl { display: flex; align-items: center; gap: 8px; }
+.volume-ctrl span { font-size: 16px; }
+.volume-slider { width: 80px; height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; cursor: pointer; position: relative; }
+.volume-fill { height: 100%; background: var(--primary); border-radius: 2px; width: 70%; }
+
+/* SECTION */
+.section-header { text-align: center; margin-bottom: 60px; }
+.section-tag { font-size: 12px; color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 4px; margin-bottom: 12px; }
+.section-header h2 { font-family: 'Bebas Neue', sans-serif; font-size: 64px; letter-spacing: 4px; }
+.section-header h2 span { color: var(--primary); }
+.section-header p { font-size: 16px; color: var(--muted); margin-top: 12px; }
+
+/* MUSIC */
+.music { padding: 90px 60px; background: var(--bg); }
+.albums-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; max-width: 1200px; margin: 0 auto; }
+.album-card { background: var(--card); border: 1px solid var(--border); transition: 0.3s; cursor: pointer; overflow: hidden; }
+.album-card:hover { transform: translateY(-8px); border-color: var(--primary); box-shadow: 0 20px 50px rgba(255,61,0,0.15); }
+.album-cover { height: 220px; display: flex; align-items: center; justify-content: center; font-size: 80px; position: relative; }
+.album-card:nth-child(1) .album-cover { background: linear-gradient(135deg, #ff3d00, #ff6d00); }
+.album-card:nth-child(2) .album-cover { background: linear-gradient(135deg, #1a1a2e, #16213e); }
+.album-card:nth-child(3) .album-cover { background: linear-gradient(135deg, #2d1b69, #6b21a8); }
+.album-card:nth-child(4) .album-cover { background: linear-gradient(135deg, #0f4c3a, #065f46); }
+.album-year { position: absolute; top: 12px; right: 12px; background: rgba(0,0,0,0.6); color: var(--accent); padding: 4px 10px; font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+.album-play { position: absolute; inset: 0; background: rgba(255,61,0,0.7); display: flex; align-items: center; justify-content: center; font-size: 40px; opacity: 0; transition: 0.3s; }
+.album-card:hover .album-play { opacity: 1; }
+.album-info { padding: 18px; }
+.album-info h3 { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 2px; margin-bottom: 5px; }
+.album-info p { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+.album-tracks { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); padding-top: 10px; border-top: 1px solid var(--border); }
+.album-tracks span { color: var(--primary); }
+
+/* TRACKS */
+.tracks { padding: 90px 60px; background: var(--bg2); }
+.tracks-list { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 5px; }
+.track-item { display: flex; align-items: center; gap: 20px; padding: 16px 20px; background: rgba(255,255,255,0.02); border: 1px solid transparent; transition: 0.3s; cursor: pointer; }
+.track-item:hover { background: rgba(255,61,0,0.05); border-color: var(--border); }
+.track-item.playing { background: rgba(255,61,0,0.08); border-color: var(--primary); }
+.track-num { font-size: 14px; color: var(--muted); min-width: 30px; text-align: center; }
+.track-item.playing .track-num { color: var(--primary); }
+.track-play-btn { width: 36px; height: 36px; background: rgba(255,255,255,0.05); border: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; transition: 0.3s; color: var(--text); flex-shrink: 0; }
+.track-play-btn:hover, .track-item.playing .track-play-btn { background: var(--primary); }
+.track-info { flex: 1; }
+.track-info h4 { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+.track-info p { font-size: 12px; color: var(--muted); }
+.track-item.playing .track-info h4 { color: var(--primary); }
+.track-tags { display: flex; gap: 6px; }
+.track-tag { padding: 3px 10px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); font-size: 11px; color: var(--muted); }
+.track-duration { font-size: 13px; color: var(--muted); min-width: 40px; text-align: right; }
+.track-like { background: none; border: none; font-size: 16px; cursor: pointer; transition: 0.3s; padding: 5px; }
+.track-like:hover { transform: scale(1.2); }
+
+/* TOUR DATES */
+.tour { padding: 90px 60px; background: var(--bg); }
+.tour-list { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; }
+.tour-item { display: flex; align-items: center; gap: 25px; padding: 25px; background: var(--card); border: 1px solid var(--border); transition: 0.3s; }
+.tour-item:hover { border-color: var(--primary); transform: translateX(5px); }
+.tour-date { text-align: center; min-width: 70px; }
+.tour-date .day { font-family: 'Bebas Neue', sans-serif; font-size: 40px; color: var(--primary); line-height: 1; }
+.tour-date .month { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; }
+.tour-divider { width: 1px; height: 50px; background: var(--border); }
+.tour-info { flex: 1; }
+.tour-info h3 { font-size: 18px; font-weight: 700; margin-bottom: 5px; }
+.tour-info p { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.tour-status { padding: 5px 14px; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.tour-status.available { background: rgba(255,61,0,0.15); color: var(--primary); border: 1px solid var(--primary); }
+.tour-status.soldout { background: rgba(255,255,255,0.05); color: var(--muted); border: 1px solid var(--border); }
+.tour-btn { padding: 10px 24px; background: var(--primary); color: white; border: none; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: 0.3s; }
+.tour-btn:hover { background: var(--secondary); }
+.tour-btn.disabled { background: rgba(255,255,255,0.05); color: var(--muted); cursor: not-allowed; }
+
+/* BAND MEMBERS */
+.members { padding: 90px 60px; background: var(--bg2); text-align: center; }
+.members-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; max-width: 1100px; margin: 0 auto; }
+.member-card { background: var(--card); border: 1px solid var(--border); overflow: hidden; transition: 0.3s; }
+.member-card:hover { transform: translateY(-8px); border-color: var(--primary); }
+.member-img { height: 220px; display: flex; align-items: center; justify-content: center; font-size: 70px; position: relative; }
+.member-card:nth-child(1) .member-img { background: linear-gradient(135deg, rgba(255,61,0,0.2), rgba(255,109,0,0.1)); }
+.member-card:nth-child(2) .member-img { background: linear-gradient(135deg, rgba(255,214,0,0.2), rgba(255,193,7,0.1)); }
+.member-card:nth-child(3) .member-img { background: linear-gradient(135deg, rgba(29,161,242,0.2), rgba(37,99,235,0.1)); }
+.member-card:nth-child(4) .member-img { background: linear-gradient(135deg, rgba(16,185,129,0.2), rgba(5,150,105,0.1)); }
+.member-role { position: absolute; bottom: 0; left: 0; right: 0; background: var(--primary); color: white; padding: 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; text-align: center; }
+.member-info { padding: 20px; text-align: left; }
+.member-info h3 { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 2px; margin-bottom: 5px; }
+.member-info p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* GALLERY */
+.gallery { padding: 90px 60px; background: var(--bg); }
+.gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 200px 200px; gap: 10px; max-width: 1200px; margin: 0 auto; }
+.gallery-item { overflow: hidden; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 50px; transition: 0.3s; }
+.gallery-item:hover { transform: scale(1.03); }
+.gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; font-size: 80px; background: linear-gradient(135deg, rgba(255,61,0,0.2), rgba(255,109,0,0.1)); }
+.gallery-item:nth-child(2) { background: linear-gradient(135deg, rgba(255,214,0,0.15), rgba(255,193,7,0.05)); }
+.gallery-item:nth-child(3) { background: linear-gradient(135deg, rgba(29,161,242,0.15), rgba(37,99,235,0.05)); }
+.gallery-item:nth-child(4) { background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(5,150,105,0.05)); }
+.gallery-item:nth-child(5) { background: linear-gradient(135deg, rgba(139,92,246,0.15), rgba(109,40,217,0.05)); }
+
+/* NEWSLETTER */
+.newsletter { padding: 90px 60px; background: var(--primary); text-align: center; color: white; position: relative; overflow: hidden; }
+.newsletter::before { content: '♪'; font-size: 300px; position: absolute; top: -80px; right: -30px; opacity: 0.05; font-family: 'Bebas Neue', sans-serif; }
+.newsletter h2 { font-family: 'Bebas Neue', sans-serif; font-size: 60px; letter-spacing: 4px; margin-bottom: 15px; position: relative; }
+.newsletter p { font-size: 16px; opacity: 0.85; margin-bottom: 35px; position: relative; }
+.newsletter-form { display: flex; gap: 0; max-width: 480px; margin: 0 auto; position: relative; }
+.newsletter-form input { flex: 1; padding: 16px 20px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-right: none; font-size: 14px; color: white; outline: none; }
+.newsletter-form input::placeholder { color: rgba(255,255,255,0.6); }
+.newsletter-form button { padding: 16px 28px; background: var(--bg); color: var(--primary); border: none; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: 0.3s; white-space: nowrap; }
+.newsletter-form button:hover { background: var(--accent); color: var(--bg); }
+
+/* FOOTER */
+footer { background: #050505; padding: 60px 60px 25px; color: white; border-top: 1px solid var(--border); }
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+.footer-brand p { font-size: 14px; color: #475569; line-height: 1.8; margin-top: 15px; }
+.footer-col h4 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--primary); margin-bottom: 18px; }
+.footer-col a { display: block; color: #64748b; text-decoration: none; font-size: 14px; margin-bottom: 10px; transition: 0.3s; }
+.footer-col a:hover { color: var(--primary); }
+.footer-social { display: flex; gap: 12px; margin-top: 20px; }
+.social-btn { width: 38px; height: 38px; background: rgba(255,61,0,0.1); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer; transition: 0.3s; }
+.social-btn:hover { background: var(--primary); border-color: var(--primary); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.footer-bottom p { font-size: 13px; color: #475569; }
+.footer-bottom span { color: var(--primary); }
+
+/* MOBILE */
+@media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 30px 20px; }
+    .hero h1 { font-size: 60px; }
+    .hero-stats { gap: 20px; }
+    .player { padding: 20px; }
+    .player-inner { flex-wrap: wrap; gap: 15px; }
+    .volume-ctrl { display: none; }
+    .music, .tracks, .tour, .members, .gallery, .newsletter { padding: 50px 20px; }
+    .section-header h2 { font-size: 42px; }
+    .albums-grid { grid-template-columns: repeat(2, 1fr); }
+    .tour-item { flex-wrap: wrap; gap: 15px; }
+    .members-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+    .gallery-item:nth-child(1) { grid-column: span 2; }
+    .newsletter h2 { font-size: 40px; }
+    .newsletter-form { flex-direction: column; }
+    .footer-top { grid-template-columns: 1fr; gap: 25px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="logo">🎸 SaifBand</div>
+    <div class="nav-links">
+        <a href="#music">Music</a>
+        <a href="#tour">Tour</a>
+        <a href="#members">Band</a>
+        <a href="#gallery">Gallery</a>
+    </div>
+    <div class="nav-btns">
+        <button class="btn-tickets" onclick="document.getElementById('tour').scrollIntoView()">🎟️ Get Tickets</button>
+    </div>
+</nav>
+
+<!-- MARQUEE -->
+<div class="marquee">
+    <div class="marquee-inner">
+        <span class="marquee-item">New Album Out Now</span>
+        <span class="marquee-item">World Tour 2026</span>
+        <span class="marquee-item">Stream on Spotify</span>
+        <span class="marquee-item">Limited Merch Available</span>
+        <span class="marquee-item">New Album Out Now</span>
+        <span class="marquee-item">World Tour 2026</span>
+        <span class="marquee-item">Stream on Spotify</span>
+        <span class="marquee-item">Limited Merch Available</span>
+    </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-tag">New Album Available Now</div>
+        <h1>FEEL THE<br><span>MUSIC</span></h1>
+        <p>SaifBand — bringing you the most electrifying rock and alternative music experience. Turn it up loud.</p>
+        <div class="hero-btns">
+            <button class="btn-play" onclick="togglePlay()">▶ Play Now</button>
+            <button class="btn-ghost" onclick="document.getElementById('tour').scrollIntoView()">🎟️ Tour Dates</button>
+        </div>
+        <div class="hero-stats">
+            <div class="hero-stat"><h3>50M+</h3><p>Streams</p></div>
+            <div class="hero-stat"><h3>100+</h3><p>Shows</p></div>
+            <div class="hero-stat"><h3>4</h3><p>Albums</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- MUSIC PLAYER -->
+<div class="player">
+    <div class="player-inner">
+        <div class="player-vinyl" id="vinyl" onclick="togglePlay()">🎵</div>
+        <div class="player-info">
+            <h4 id="currentTrack">Fire in the Night</h4>
+            <p id="currentAlbum">SaifBand • Ignition (2024)</p>
+        </div>
+        <div class="player-controls">
+            <button class="ctrl-btn" onclick="prevTrack()">⏮</button>
+            <button class="ctrl-btn play-main" id="playBtn" onclick="togglePlay()">▶</button>
+            <button class="ctrl-btn" onclick="nextTrack()">⏭</button>
+        </div>
+        <div class="player-progress">
+            <div class="progress-bar" onclick="seekTrack(event)">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-times">
+                <span id="currentTime">1:24</span>
+                <span id="totalTime">3:52</span>
+            </div>
+        </div>
+        <div class="volume-ctrl">
+            <span>🔊</span>
+            <div class="volume-slider"><div class="volume-fill"></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- MUSIC -->
+<section class="music" id="music">
+    <div class="section-header">
+        <p class="section-tag">Discography</p>
+        <h2>OUR <span>ALBUMS</span></h2>
+        <p>Four albums of pure rock excellence</p>
+    </div>
+    <div class="albums-grid">
+        <div class="album-card" onclick="playAlbum('Ignition')">
+            <div class="album-cover">🔥<span class="album-year">2024</span><div class="album-play">▶</div></div>
+            <div class="album-info"><h3>IGNITION</h3><p>12 tracks • Rock / Alternative</p><div class="album-tracks"><span>🎵 12 tracks</span><span>⏱ 48 min</span></div></div>
+        </div>
+        <div class="album-card" onclick="playAlbum('Midnight Run')">
+            <div class="album-cover">🌙<span class="album-year">2022</span><div class="album-play">▶</div></div>
+            <div class="album-info"><h3>MIDNIGHT RUN</h3><p>10 tracks • Rock / Blues</p><div class="album-tracks"><span>🎵 10 tracks</span><span>⏱ 42 min</span></div></div>
+        </div>
+        <div class="album-card" onclick="playAlbum('Electric Soul')">
+            <div class="album-cover">⚡<span class="album-year">2020</span><div class="album-play">▶</div></div>
+            <div class="album-info"><h3>ELECTRIC SOUL</h3><p>11 tracks • Alternative / Pop</p><div class="album-tracks"><span>🎵 11 tracks</span><span>⏱ 45 min</span></div></div>
+        </div>
+        <div class="album-card" onclick="playAlbum('Origins')">
+            <div class="album-cover">🌿<span class="album-year">2018</span><div class="album-play">▶</div></div>
+            <div class="album-info"><h3>ORIGINS</h3><p>9 tracks • Indie / Rock</p><div class="album-tracks"><span>🎵 9 tracks</span><span>⏱ 38 min</span></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- TRACKS -->
+<section class="tracks">
+    <div class="section-header">
+        <p class="section-tag">Now Playing</p>
+        <h2>TOP <span>TRACKS</span></h2>
+        <p>Our most streamed songs</p>
+    </div>
+    <div class="tracks-list" id="tracksList"></div>
+</section>
+
+<!-- TOUR DATES -->
+<section class="tour" id="tour">
+    <div class="section-header">
+        <p class="section-tag">Live Shows</p>
+        <h2>WORLD <span>TOUR 2026</span></h2>
+        <p>Catch us live near you</p>
+    </div>
+    <div class="tour-list" id="tourList"></div>
+</section>
+
+<!-- BAND MEMBERS -->
+<section class="members" id="members">
+    <div class="section-header">
+        <p class="section-tag">The Band</p>
+        <h2>MEET THE <span>BAND</span></h2>
+        <p>The talented musicians behind the music</p>
+    </div>
+    <div class="members-grid">
+        <div class="member-card">
+            <div class="member-img">🎤<div class="member-role">Lead Vocals</div></div>
+            <div class="member-info"><h3>SAIF ISLAM</h3><p>Founder and lead vocalist with a powerful voice that defines the SaifBand sound.</p></div>
+        </div>
+        <div class="member-card">
+            <div class="member-img">🎸<div class="member-role">Lead Guitar</div></div>
+            <div class="member-info"><h3>AHMED ALI</h3><p>Master guitarist crafting the iconic riffs and solos that drive our biggest hits.</p></div>
+        </div>
+        <div class="member-card">
+            <div class="member-img">🎹<div class="member-role">Keyboard</div></div>
+            <div class="member-info"><h3>SARA HASSAN</h3><p>Multi-talented keyboardist adding depth and melody to every SaifBand track.</p></div>
+        </div>
+        <div class="member-card">
+            <div class="member-img">🥁<div class="member-role">Drums</div></div>
+            <div class="member-info"><h3>OMAR KHAN</h3><p>The powerhouse drummer keeping the beat and energy high at every live show.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+    <div class="section-header">
+        <p class="section-tag">Photo Gallery</p>
+        <h2>LIVE <span>MOMENTS</span></h2>
+        <p>Memories from the stage</p>
+    </div>
+    <div class="gallery-grid">
+        <div class="gallery-item">🎸</div>
+        <div class="gallery-item">🎤</div>
+        <div class="gallery-item">🥁</div>
+        <div class="gallery-item">🎹</div>
+        <div class="gallery-item">🎵</div>
+    </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+    <h2>JOIN THE FANCLUB</h2>
+    <p>Get exclusive content, early ticket access and behind-the-scenes updates</p>
+    <div class="newsletter-form">
+        <input type="email" placeholder="Enter your email address">
+        <button onclick="alert('Welcome to the SaifBand fanclub!')">Subscribe</button>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-top">
+        <div class="footer-brand">
+            <div class="logo">🎸 SaifBand</div>
+            <p>Bringing raw energy and powerful music to stages around the world since 2018.</p>
+            <div class="footer-social">
+                <div class="social-btn" onclick="alert('Spotify!')">🎵</div>
+                <div class="social-btn" onclick="alert('YouTube!')">▶️</div>
+                <div class="social-btn" onclick="alert('Instagram!')">📸</div>
+                <div class="social-btn" onclick="alert('Twitter!')">🐦</div>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Music</h4>
+            <a href="#">Albums</a>
+            <a href="#">Singles</a>
+            <a href="#">Music Videos</a>
+            <a href="#">Lyrics</a>
+        </div>
+        <div class="footer-col">
+            <h4>Tour</h4>
+            <a href="#">All Dates</a>
+            <a href="#">Buy Tickets</a>
+            <a href="#">VIP Packages</a>
+            <a href="#">Meet & Greet</a>
+        </div>
+        <div class="footer-col">
+            <h4>Connect</h4>
+            <a href="#">Fan Club</a>
+            <a href="#">Merchandise</a>
+            <a href="#">Press Kit</a>
+            <a href="#">Contact</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 <span>SaifBand</span>. All Rights Reserved.</p>
+        <p>Built by <span>Saif Islam</span></p>
+    </div>
+</footer>
+
+<script>
+const tracks = [
+    { id:1, title:'Fire in the Night', album:'Ignition', duration:'3:52', tag:'🔥 Hot', playing:true },
+    { id:2, title:'Midnight Run', album:'Midnight Run', duration:'4:12', tag:'⭐ Top', playing:false },
+    { id:3, title:'Electric Soul', album:'Electric Soul', duration:'3:38', tag:'🎵 New', playing:false },
+    { id:4, title:'Born to Rock', album:'Origins', duration:'4:05', tag:'🎸 Classic', playing:false },
+    { id:5, title:'Neon Lights', album:'Ignition', duration:'3:25', tag:'🔥 Hot', playing:false },
+    { id:6, title:'Last Dance', album:'Midnight Run', duration:'5:10', tag:'❤️ Fan Fav', playing:false },
+    { id:7, title:'Storm Rider', album:'Electric Soul', duration:'3:48', tag:'⚡ Energy', playing:false },
+    { id:8, title:'Rise Again', album:'Origins', duration:'4:22', tag:'🌟 Classic', playing:false },
+];
+
+const tourDates = [
+    { day:'15', month:'Jul', city:'Riyadh', venue:'King Fahd Stadium', country:'Saudi Arabia', available:true },
+    { day:'22', month:'Jul', city:'Dubai', venue:'Coca-Cola Arena', country:'UAE', available:true },
+    { day:'05', month:'Aug', city:'London', venue:'O2 Arena', country:'UK', available:false },
+    { day:'12', month:'Aug', city:'New York', venue:'Madison Square Garden', country:'USA', available:true },
+    { day:'20', month:'Aug', city:'Paris', venue:'Accor Arena', country:'France', available:true },
+    { day:'28', month:'Aug', city:'Tokyo', venue:'Tokyo Dome', country:'Japan', available:false },
+];
+
+let isPlaying = false;
+let currentTrackIndex = 0;
+let progressInterval;
+
+function renderTracks() {
+    document.getElementById('tracksList').innerHTML = tracks.map((t, i) => `
+        <div class="track-item ${t.playing ? 'playing' : ''}" id="track-${t.id}" onclick="playTrack(${i})">
+            <span class="track-num">${t.playing ? '▶' : i+1}</span>
+            <button class="track-play-btn">${t.playing ? '⏸' : '▶'}</button>
+            <div class="track-info"><h4>${t.title}</h4><p>${t.album}</p></div>
+            <div class="track-tags"><span class="track-tag">${t.tag}</span></div>
+            <span class="track-duration">${t.duration}</span>
+            <button class="track-like" onclick="event.stopPropagation();this.textContent=this.textContent==='🤍'?'❤️':'🤍'">🤍</button>
+        </div>
+    `).join('');
+}
+
+function renderTour() {
+    document.getElementById('tourList').innerHTML = tourDates.map(t => `
+        <div class="tour-item">
+            <div class="tour-date"><div class="day">${t.day}</div><div class="month">${t.month}</div></div>
+            <div class="tour-divider"></div>
+            <div class="tour-info">
+                <h3>${t.city} — ${t.venue}</h3>
+                <p>📍 ${t.country}</p>
+            </div>
+            <div class="tour-status ${t.available ? 'available' : 'soldout'}">${t.available ? 'Available' : 'Sold Out'}</div>
+            <button class="tour-btn ${t.available ? '' : 'disabled'}" onclick="${t.available ? `alert('Booking tickets for ${t.city}!')` : ''}">${t.available ? 'Get Tickets' : 'Sold Out'}</button>
+        </div>
+    `).join('');
+}
+
+function playTrack(index) {
+    tracks.forEach(t => t.playing = false);
+    tracks[index].playing = true;
+    currentTrackIndex = index;
+    document.getElementById('currentTrack').textContent = tracks[index].title;
+    document.getElementById('currentAlbum').textContent = `SaifBand • ${tracks[index].album}`;
+    document.getElementById('totalTime').textContent = tracks[index].duration;
+    renderTracks();
+    if (!isPlaying) togglePlay();
+}
+
+function togglePlay() {
+    isPlaying = !isPlaying;
+    const vinyl = document.getElementById('vinyl');
+    const btn = document.getElementById('playBtn');
+    if (isPlaying) {
+        vinyl.classList.add('spinning');
+        btn.textContent = '⏸';
+        startProgress();
+    } else {
+        vinyl.classList.remove('spinning');
+        btn.textContent = '▶';
+        clearInterval(progressInterval);
+    }
+}
+
+function startProgress() {
+    clearInterval(progressInterval);
+    let progress = 35;
+    progressInterval = setInterval(() => {
+        progress += 0.1;
+        if (progress >= 100) { progress = 0; nextTrack(); }
+        document.getElementById('progressFill').style.width = progress + '%';
+    }, 100);
+}
+
+function prevTrack() { playTrack((currentTrackIndex - 1 + tracks.length) % tracks.length); }
+function nextTrack() { playTrack((currentTrackIndex + 1) % tracks.length); }
+function seekTrack(e) { const bar = e.currentTarget; const pct = e.offsetX / bar.offsetWidth * 100; document.getElementById('progressFill').style.width = pct + '%'; }
+function playAlbum(name) { alert(`Playing album: ${name}!`); }
+
+renderTracks();
+renderTour();
+</script>
+</body>
+</html>
